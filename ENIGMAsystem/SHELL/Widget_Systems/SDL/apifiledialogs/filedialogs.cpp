@@ -54,7 +54,9 @@
 #include <sys/stat.h>
 #if defined(_WIN32)
 #include <windows.h>
+#if !defined(IFD_USE_BASIC_ICONS)
 #include <dwmapi.h>
+#endif
 #define HOME_PATH "USERPROFILE"
 #else
 #if (defined(__APPLE__) && defined(__MACH__))
@@ -72,13 +74,17 @@
 #define DIGITS_MIN -999999999999999
 #define DIGITS_MAX  999999999999999
 #if (defined(_WIN32) && defined(_MSC_VER))
+#if !defined(IFD_USE_BASIC_ICONS)
 #pragma comment(lib, "dwmapi.lib")
 #pragma comment(lib, "advapi32.lib")
+#endif
 #pragma comment(lib, "SDL2.lib")
 #endif
 #if defined(_WIN32)
+#if !defined(IFD_USE_BASIC_ICONS)
 #ifndef DWMWA_USE_IMMERSIVE_DARK_MODE
 #define DWMWA_USE_IMMERSIVE_DARK_MODE 20
+#endif
 #endif
 #endif
 
