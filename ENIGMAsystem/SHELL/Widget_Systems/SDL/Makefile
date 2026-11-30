@@ -17,8 +17,8 @@ else
 	override LDFLAGS += -lshell32 -lole32 -luuid -ldwmapi -ladvapi32
 	override LDLIBS += -lshell32 -lole32 -luuid -ldwmapi -ladvapi32
 endif
-override CFLAGS += -DIFD_SHARED_LIBRARY -I.
-override CXXFLAGS += -DIFD_SHARED_LIBRARY -I.
+override CFLAGS += -DIFD_USE_SYSTEM_THEME -I.
+override CXXFLAGS += -DIFD_USE_SYSTEM_THEME -I.
 override LDFLAGS += -Wl,-allow-multiple-definition
 SOURCES += Widget_Systems/SDL/dialogs.cpp
 IMGUIFD := $(shell Widget_Systems/SDL/imgui.sh)
