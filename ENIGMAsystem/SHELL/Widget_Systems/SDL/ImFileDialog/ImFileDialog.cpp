@@ -74,7 +74,7 @@
 #include <lmcons.h>
 #if !defined(IFD_USE_BASIC_ICONS)
 #if defined(_MSC_VER)
-#pragma comment(lib, "Shell32.lib")
+#pragma comment(lib, "shell32.lib")
 #endif
 #endif
 #else
