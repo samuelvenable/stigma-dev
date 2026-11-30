@@ -54,7 +54,7 @@
 #include <sys/stat.h>
 #if defined(_WIN32)
 #include <windows.h>
-#if !defined(IFD_USE_BASIC_ICONS)
+#if defined(IFD_USE_SYSTEM_THEME)
 #include <dwmapi.h>
 #endif
 #define HOME_PATH "USERPROFILE"
@@ -63,7 +63,7 @@
 #include <AppKit/AppKit.h>
 #elif ((defined(__linux__) && !defined(__ANDROID__)) || (defined(__FreeBSD__) || defined(__DragonFly__) || defined(__NetBSD__) || defined(__OpenBSD__)) || defined(__sun))
 #include <X11/Xlib.h>
-#if !defined(IFD_USE_BASIC_ICONS)
+#if defined(IFD_USE_SYSTEM_THEME)
 #include <gio/gio.h>
 #include <gtk/gtk.h>
 #endif
@@ -74,14 +74,14 @@
 #define DIGITS_MIN -999999999999999
 #define DIGITS_MAX  999999999999999
 #if (defined(_WIN32) && defined(_MSC_VER))
-#if !defined(IFD_USE_BASIC_ICONS)
+#if defined(IFD_USE_SYSTEM_THEME)
 #pragma comment(lib, "dwmapi.lib")
 #pragma comment(lib, "advapi32.lib")
 #endif
 #pragma comment(lib, "SDL2.lib")
 #endif
 #if defined(_WIN32)
-#if !defined(IFD_USE_BASIC_ICONS)
+#if defined(IFD_USE_SYSTEM_THEME)
 #ifndef DWMWA_USE_IMMERSIVE_DARK_MODE
 #define DWMWA_USE_IMMERSIVE_DARK_MODE 20
 #endif
@@ -96,7 +96,7 @@ SDL_Window *dialog = nullptr;
 
 namespace {
 
-  #if !defined(IFD_USE_BASIC_ICONS)
+  #if defined(IFD_USE_SYSTEM_THEME)
   typedef struct {
     float red;
     float green;
@@ -167,7 +167,7 @@ namespace {
     return icon;
   }
 
-  #if !defined(IFD_USE_BASIC_ICONS)
+  #if defined(IFD_USE_SYSTEM_THEME)
   BOOL isLightTheme() {
     DWORD value = 1;
     DWORD dataSize = sizeof(value);
@@ -225,7 +225,7 @@ namespace {
     return result; 
   }
   #endif
-  #elif ((defined(__APPLE__) && defined(__MACH__)) && !defined(IFD_USE_BASIC_ICONS))
+  #elif ((defined(__APPLE__) && defined(__MACH__)) && defined(IFD_USE_SYSTEM_THEME))
   RGBValues GetWindowColor() {
     @autoreleasepool {
       [NSApplication sharedApplication];
@@ -282,7 +282,7 @@ namespace {
       return result;
     }
   }
-  #elif (((defined(__linux__) && !defined(__ANDROID__)) || (defined(__FreeBSD__) || defined(__DragonFly__) || defined(__NetBSD__) || defined(__OpenBSD__)) || defined(__sun)) && !defined(IFD_USE_BASIC_ICONS))
+  #elif (((defined(__linux__) && !defined(__ANDROID__)) || (defined(__FreeBSD__) || defined(__DragonFly__) || defined(__NetBSD__) || defined(__OpenBSD__)) || defined(__sun)) && defined(IFD_USE_SYSTEM_THEME))
   bool gtkinit = false;
   bool isDarkTheme() {
     if (!gtkinit) {
@@ -471,7 +471,7 @@ namespace {
   }
 
   void SetupImGuiStyle2() {
-    #if !defined(IFD_USE_BASIC_ICONS)
+    #if defined(IFD_USE_SYSTEM_THEME)
     RGBValues tc = GetTextColor();
     RGBValues ac = GetAccentColor();
     RGBValues wc = GetWindowColor();
@@ -682,7 +682,7 @@ namespace {
     style.Colors[ImGuiCol_TitleBgActive] = ImVec4{ 0.15f, 0.1505f, 0.151f, 1.0f };
     style.Colors[ImGuiCol_TitleBgCollapsed] = ImVec4{ 0.15f, 0.1505f, 0.151f, 1.0f };
     int theme = (int)strtoul(ngs::fs::environment_get_variable("IMGUI_DIALOG_THEME").c_str(), nullptr, 10);
-    #if !defined(IFD_USE_BASIC_ICONS)
+    #if defined(IFD_USE_SYSTEM_THEME)
     theme = 2;
     #endif
     if (theme == -1) {
