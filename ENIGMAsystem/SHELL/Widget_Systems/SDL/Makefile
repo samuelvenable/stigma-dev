@@ -14,8 +14,8 @@ ifeq ($(UNIX_BASED), true)
 		override CXXFLAGS += -I"../../shared/" `pkg-config --cflags gtk+-3.0` `pkg-config --cflags gio-2.0` `pkg-config --cflags glib-2.0` -fPIC
 	endif
 else
-	override LDFLAGS += -lshell32 -lole32 -luuid
-	override LDLIBS += -lshell32 -lole32 -luuid
+	override LDFLAGS += -lshell32 -lole32 -luuid -ldwmapi -ladvapi32
+	override LDLIBS += -lshell32 -lole32 -luuid -ldwmapi -ladvapi32
 endif
 override CFLAGS += -DIFD_SHARED_LIBRARY -I.
 override CXXFLAGS += -DIFD_SHARED_LIBRARY -I.
