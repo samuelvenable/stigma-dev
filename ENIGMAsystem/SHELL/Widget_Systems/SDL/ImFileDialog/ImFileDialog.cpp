@@ -1326,8 +1326,8 @@ namespace ifd {
     std::string pathU8 = path.string();
     m_icons[pathU8] = nullptr;
     std::error_code ec;
-    int iconID = 1;
-    if (ghc::filesystem::is_directory(path, ec)) iconID = 0;
+    int iconID = 0;
+    if (!ghc::filesystem::is_directory(path, ec)) iconID = 1;
     auto itr = std::find(m_iconIndices.begin(), m_iconIndices.end(), iconID);
     if (itr != m_iconIndices.end()) {
       const std::string& existingIconFilepath = m_iconFilepaths[itr - m_iconIndices.begin()];
