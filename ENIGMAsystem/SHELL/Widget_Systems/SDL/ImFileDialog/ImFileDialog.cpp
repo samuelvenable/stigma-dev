@@ -1328,7 +1328,8 @@ namespace ifd {
     std::error_code ec;
     int iconID = 0;
     ghc::filesystem::path targetPath = ghc::filesystem::canonical(path, ec);
-    if (!ghc::filesystem::is_directory(targetPath, ec) && ghc::filesystem::exists(path, ec)) iconID = 1;
+    if (!ghc::filesystem::is_directory(targetPath, ec) && ghc::filesystem::exists(path, ec) &&
+    path.string().compare(IFD_THIS_PC) && path.string().compare(IFD_QUICK_ACCESS)) iconID = 1;
     auto itr = std::find(m_iconIndices.begin(), m_iconIndices.end(), iconID);
     if (itr != m_iconIndices.end()) {
       const std::string& existingIconFilepath = m_iconFilepaths[itr - m_iconIndices.begin()];
