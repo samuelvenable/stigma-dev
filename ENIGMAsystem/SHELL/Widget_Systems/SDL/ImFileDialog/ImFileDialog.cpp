@@ -1086,7 +1086,7 @@ namespace ifd {
     NSImage *icon = nullptr;
     struct stat fileInfo;
 
-    if (ghc::filesystem::exists(apath, ec)) {
+    if (ghc::filesystem::exists(apath, ec) && path.string().compare(IFD_THIS_PC) && path.string().compare(IFD_QUICK_ACCESS)) {
       if (stat(path.string().c_str(), &fileInfo) == -1) return nullptr;
       icon = [[NSWorkspace sharedWorkspace] iconForFile:[NSString stringWithUTF8String:apath.c_str()]];
     } else {
@@ -1181,7 +1181,7 @@ namespace ifd {
     struct stat fileInfo;
     GFile *file = nullptr;
 
-    if (ghc::filesystem::exists(apath, ec)) {
+    if (ghc::filesystem::exists(apath, ec) && path.string().compare(IFD_THIS_PC) && path.string().compare(IFD_QUICK_ACCESS)) {
       if (stat(path.string().c_str(), &fileInfo) == -1) return nullptr;
       file = g_file_new_for_path(apath.c_str());
     } else {
