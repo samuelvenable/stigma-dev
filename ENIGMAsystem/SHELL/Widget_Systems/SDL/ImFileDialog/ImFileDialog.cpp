@@ -1010,7 +1010,7 @@ namespace ifd {
 
     DWORD attrs = 0;
     UINT flags = SHGFI_ICON | SHGFI_LARGEICON;
-    if (!ghc::filesystem::exists(path, ec)) {
+    if (!ghc::filesystem::exists(path, ec) || !path.string().compare(IFD_THIS_PC) || !path.string().compare(IFD_QUICK_ACCESS)) {
       flags |= SHGFI_USEFILEATTRIBUTES;
       attrs = FILE_ATTRIBUTE_DIRECTORY;
     }
