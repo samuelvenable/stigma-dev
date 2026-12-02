@@ -184,44 +184,44 @@ namespace {
   RGBValues GetWindowColor() {
     RGBValues result = { 0.0, 0.0, 0.0 };
     if (isLightTheme()) {
-      result.red = (float)(243 / 255);
-      result.green = (float)(243 / 255);
-      result.blue = (float)(243 / 255);
+      result.red = (float)(243.0 / 255.0);
+      result.green = (float)(243.0 / 255.0);
+      result.blue = (float)(243.0 / 255.0);
       return result;
     }
-    result.red = (float)(32 / 255);
-    result.green = (float)(32 / 255);
-    result.blue = (float)(32 / 255);
+    result.red = (float)(32.0 / 255.0);
+    result.green = (float)(32.0 / 255.0);
+    result.blue = (float)(32.0 / 255.0);
     return result;
   }
 
   RGBValues GetTextColor() {
     RGBValues result = { 0.0, 0.0, 0.0 };
     if (isLightTheme()) {
-      result.red = (float)(0 / 255);
-      result.green = (float)(0 / 255);
-      result.blue = (float)(0 / 255);
+      result.red = (float)(0.0 / 255.0);
+      result.green = (float)(0.0 / 255.0);
+      result.blue = (float)(0.0 / 255.0);
       return result;
     }
-    result.red = (float)(255 / 255);
-    result.green = (float)(255 / 255);
-    result.blue = (float)(255 / 255);
+    result.red = (float)(255.0 / 255.0);
+    result.green = (float)(255.0 / 255.0);
+    result.blue = (float)(255.0 / 255.0);
     return result;
   }
 
   RGBValues GetAccentColor() {
-    DWORD color = 0;
+    DWORD rgbColor = 0;
     BOOL opaque = FALSE;
     RGBValues result = { 0.0, 0.0, 0.0 };
     if (SUCCEEDED(DwmGetColorizationColor(&rgbColor, &opaque))) {
-      result.red = (float)(((rgbColor >> 16) & 0xFF) / 255);
-      result.green = (float)(((rgbColor >> 8) & 0xFF) / 255);
-      result.blue = (float)((rgbColor & 0xFF) / 255);
+      result.red = (float)(((rgbColor >> 16) & 0xFF) / 255.0);
+      result.green = (float)(((rgbColor >> 8) & 0xFF) / 255.0);
+      result.blue = (float)((rgbColor & 0xFF) / 255.0);
       return result;
     }
-    result.red = (float)(0 / 255);
-    result.green = (float)(120 / 255);
-    result.blue = (float)(215 / 255);
+    result.red = (float)(0.0 / 255.0);
+    result.green = (float)(120.0 / 255.0);
+    result.blue = (float)(215.0 / 255.0);
     return result; 
   }
   #endif
