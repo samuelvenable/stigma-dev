@@ -290,4 +290,16 @@ string get_directory_alt(string capt, string root) {
   return result;
 }
 
+double system_get_background_color() {
+  return ::system_get_background_color();
+}
+
+double system_get_foreground_color() {
+  return ::system_get_foreground_color();
+}
+
+double system_get_accent_color() {
+  return ::system_get_accent_color();
+}
+
 } // namespace enigma_user
