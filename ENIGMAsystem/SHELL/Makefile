@@ -45,6 +45,7 @@ NETWORKING ?= None
 # RESOURCE FILE WITH ICON AND VERSION INFO
 ifeq ($(TARGET-PLATFORM), Windows)
 RESOURCES += Preprocessor_Environment_Editable/Resources.rc
+override LDLIBS += -ldwmapi -ladvapi32
 endif
 
 # Default windres
