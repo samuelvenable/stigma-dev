@@ -382,7 +382,9 @@ int enigma_main(int argc, char** argv) {
     i++;
     if (i <= 99) {
       #if defined(_WIN32)
-      SwitchToDarkThemeRelativeToCurrentTheme((HWND)(void *)(unsigned long long)enigma_user::window_handle());
+      if (i == 1) { 
+        SwitchToDarkThemeRelativeToCurrentTheme((HWND)(void *)(unsigned long long)enigma_user::window_handle());
+      }
       #endif
       enigma_user::window_center();
     } else {
