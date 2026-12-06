@@ -336,7 +336,8 @@ namespace {
     bool isLightTheme = !isDarkTheme();
     RGBValues result = { 0.0, 0.0, 0.0 };
     GdkRGBA rgbColor = { 0.0, 0.0, 0.0, 1.0 };
-    gdk_rgba_parse(&rgbColor, "#3584e4");
+    if (!ngs::fs::environment_get_variable("XDG_CURRENT_DESKTOP").compare("ubuntu:GNOME"))
+    gdk_rgba_parse(&rgbColor, "#e95420"); else gdk_rgba_parse(&rgbColor, "#3584e4");
     result.red = (float)rgbColor.red;
     result.green = (float)rgbColor.green;
     result.blue = (float)rgbColor.blue;
