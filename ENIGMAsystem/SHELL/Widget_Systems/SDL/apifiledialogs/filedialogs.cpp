@@ -1114,19 +1114,19 @@ namespace ngs::im {
     return result;
   }
 
-  int system_get_background_color() {
+  double system_get_background_color() {
     RGBValues rgbColor = GetWindowColor();
-    return (int)NormalizedRGBTo24BitRGB(rgbColor.red, rgbColor.green, rgbColor.blue);
+    return NormalizedRGBTo24BitRGB(rgbColor.red, rgbColor.green, rgbColor.blue);
   }
 
-  int system_get_foreground_color() {
+  double system_get_foreground_color() {
     RGBValues rgbColor = GetTextColor();
-    return (int)NormalizedRGBTo24BitRGB(rgbColor.red, rgbColor.green, rgbColor.blue);
+    return NormalizedRGBTo24BitRGB(rgbColor.red, rgbColor.green, rgbColor.blue);
   }
 
-  int system_get_accent_color() {
+  double system_get_accent_color() {
     RGBValues rgbColor = GetAccentColor();
-    return (int)NormalizedRGBTo24BitRGB(rgbColor.red, rgbColor.green, rgbColor.blue);
+    return NormalizedRGBTo24BitRGB(rgbColor.red, rgbColor.green, rgbColor.blue);
   }
 
 } // namespace ngs::im
