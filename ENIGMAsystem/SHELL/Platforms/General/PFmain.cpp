@@ -207,10 +207,6 @@ int enigma_main(int argc, char** argv) {
     return -4;
   }
 
-  #if defined(_WIN32)
-  SwitchToDarkThemeRelativeToCurrentTheme((HWND)(void *)(unsigned long long)enigma_user::window_handle());
-  #endif
-
   enigma_user::environment_set_variable("IMGUI_FONT_FILES",
     std::string("fonts/000-notosans-regular.ttf\n") +
     std::string("fonts/001-notokufiarabic-regular.ttf\n") +
@@ -384,8 +380,14 @@ int enigma_main(int argc, char** argv) {
   while (!game_isending) {
   
     i++;
-    if (i <= 99) enigma_user::window_center();
-    else i = 100;
+    if (i <= 99) {
+      #if defined(_WIN32)
+      SwitchToDarkThemeRelativeToCurrentTheme((HWND)(void *)(unsigned long long)enigma_user::window_handle());
+      #endif
+      enigma_user::window_center();
+    } else {
+      i = 100;
+    }
 
     if (!((std::string)enigma_user::room_caption).empty() && 
       enigma_user::window_get_caption() != enigma_user::room_caption)
