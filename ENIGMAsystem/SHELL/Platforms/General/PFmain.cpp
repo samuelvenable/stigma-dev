@@ -13,7 +13,27 @@
 #include <chrono> // std::chrono::microseconds
 #include <thread> // sleep_for
 
+#if defined(_WIN32)
+#include <windows.h>
+#endif
+
 namespace enigma {
+
+namespace {
+  #if defined(_WIN32)
+  BOOL isLightTheme() {
+    DWORD value = 1;
+    DWORD dataSize = sizeof(value);
+    LSTATUS status = RegGetValueW(HKEY_CURRENT_USER, L"Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize", L"AppsUseLightTheme", RRF_RT_REG_DWORD, nullptr, &value, &dataSize);
+    BOOL result = ((status == ERROR_SUCCESS) ? (value == 1) : TRUE);
+    return result;
+  }
+  void SwitchToDarkThemeRelativeToCurrentTheme(HWND hWnd) {
+    BOOL isDarkTheme = !isLightTheme();
+    DwmSetWindowAttribute(hWnd, DWMWA_USE_IMMERSIVE_DARK_MODE, &isDarkTheme, sizeof(isDarkTheme));
+  }
+  #endif
+} // anonymous namespace
 
 std::vector<std::function<void()> > extension_update_hooks;
 
@@ -186,6 +206,10 @@ int enigma_main(int argc, char** argv) {
     DEBUG_MESSAGE("Failed to create game window", MESSAGE_TYPE::M_FATAL_ERROR);
     return -4;
   }
+
+  #if defined(_WIN32)
+  SwitchToDarkThemeRelativeToCurrentTheme((HWND)(void *)(unsigned long long)window_handle());
+  #endif
 
   enigma_user::environment_set_variable("IMGUI_FONT_FILES",
     std::string("fonts/000-notosans-regular.ttf\n") +
