@@ -1220,5 +1220,5 @@ double system_get_foreground_color() {
 }
 
 double system_get_accent_color() {
-  return ngs::fs::system_get_accent_color();
+  return ngs::im::system_get_accent_color();
 }
