@@ -46,6 +46,9 @@ namespace ngs::im {
   std::string get_save_filename_ext(std::string filter, std::string fname, std::string dir, std::string title);
   std::string get_directory(std::string dname);
   std::string get_directory_alt(std::string capt, std::string root);
+  double system_get_background_color();
+  double system_get_foreground_color();
+  double system_get_accent_color();
 
 } // namespace ngs::im
 
@@ -68,3 +71,6 @@ EXPORTED_FUNCTION char *get_save_filename(char *filter, char *fname);
 EXPORTED_FUNCTION char *get_save_filename_ext(char *filter, char *fname, char *dir, char *title);
 EXPORTED_FUNCTION char *get_directory(char *dname);
 EXPORTED_FUNCTION char *get_directory_alt(char *capt, char *root);
+EXPORTED_FUNCTION double system_get_background_color();
+EXPORTED_FUNCTION double system_get_foreground_color();
+EXPORTED_FUNCTION double system_get_accent_color();
