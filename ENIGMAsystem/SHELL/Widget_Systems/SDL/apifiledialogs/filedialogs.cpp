@@ -108,7 +108,7 @@ namespace {
     uint8_t R = (uint8_t)(r * 255.0f);
     uint8_t G = (uint8_t)(g * 255.0f);
     uint8_t B = (uint8_t)(b * 255.0f);
-    return ((uint32_t)(R << 16) | (uint32_t)(G << 8)  | (uint32_t)B);
+    return ((uint32_t)(B << 16) | (uint32_t)(G << 8)  | (uint32_t)R);
   }
   #endif
 
