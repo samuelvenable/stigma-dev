@@ -208,7 +208,7 @@ int enigma_main(int argc, char** argv) {
   }
 
   #if defined(_WIN32)
-  SwitchToDarkThemeRelativeToCurrentTheme((HWND)(void *)(unsigned long long)window_handle());
+  SwitchToDarkThemeRelativeToCurrentTheme((HWND)(void *)(unsigned long long)enigma_user::window_handle());
   #endif
 
   enigma_user::environment_set_variable("IMGUI_FONT_FILES",
