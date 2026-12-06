@@ -31,6 +31,7 @@
 #endif
 
 #include <cctype>
+#include <cstdint>
 #include <climits>
 #include <cstdlib>
 #include <sstream>
@@ -102,6 +103,13 @@ namespace {
     float green;
     float blue;
   } RGBValues;
+
+  uint32_t NormalizedRGBTo24BitRGB(const float r, const float g, const float b) {
+    uint8_t R = (uint8_t)(r * 255.0f);
+    uint8_t G = (uint8_t)(g * 255.0f);
+    uint8_t B = (uint8_t)(b * 255.0f);
+    return ((uint32_t)(R << 16) | (uint32_t)(G << 8)  | (uint32_t)B);
+  }
   #endif
 
   void message_pump() {
@@ -342,6 +350,30 @@ namespace {
     result.green = (float)rgbColor.green;
     result.blue = (float)rgbColor.blue;
     return result;
+  }
+  #else
+  RGBValues GetWindowColor() {
+    RGBValues result = { 0.0, 0.0, 0.0 };
+    result.red = (float)(243.0 / 255.0);
+    result.green = (float)(243.0 / 255.0);
+    result.blue = (float)(243.0 / 255.0);
+    return result;
+  }
+
+  RGBValues GetTextColor() {
+    RGBValues result = { 0.0, 0.0, 0.0 };
+    result.red = (float)(0.0 / 255.0);
+    result.green = (float)(0.0 / 255.0);
+    result.blue = (float)(0.0 / 255.0);
+    return result;
+  }
+
+  RGBValues GetAccentColor() {
+    RGBValues result = { 0.0, 0.0, 0.0 };
+    result.red = (float)(0.0 / 255.0);
+    result.green = (float)(120.0 / 255.0);
+    result.blue = (float)(215.0 / 255.0);
+    return result; 
   }
   #endif
 
@@ -1082,6 +1114,21 @@ namespace ngs::im {
     return result;
   }
 
+  int system_get_background_color() {
+    RGBValues rgbColor = GetWindowColor();
+    return (int)NormalizedRGBTo24BitRGB(rgbColor.red, rgbColor.green, rgbColor.blue);
+  }
+
+  int system_get_foreground_color() {
+    RGBValues rgbColor = GetTextColor();
+    return (int)NormalizedRGBTo24BitRGB(rgbColor.red, rgbColor.green, rgbColor.blue);
+  }
+
+  int system_get_accent_color() {
+    RGBValues rgbColor = GetAccentColor();
+    return (int)NormalizedRGBTo24BitRGB(rgbColor.red, rgbColor.green, rgbColor.blue);
+  }
+
 } // namespace ngs::im
 
 void ifd_load_fonts() {
@@ -1162,4 +1209,16 @@ char *get_string(char *message, char *defstr) {
 
 double get_number(char *message, double defnum) {
   return ngs::im::get_number(message, defnum);
+}
+
+double system_get_background_color() {
+  return ngs::im::system_get_background_color();
+}
+
+double system_get_foreground_color() {
+  return ngs::im::system_get_foreground_color();
+}
+
+double system_get_accent_color() {
+  return ngs::fs::system_get_accent_color();
 }
