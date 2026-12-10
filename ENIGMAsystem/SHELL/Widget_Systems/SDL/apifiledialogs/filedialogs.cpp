@@ -341,11 +341,34 @@ namespace {
   }
 
   RGBValues GetAccentColor() {
-    bool isLightTheme = !isDarkTheme();
+    if (!gtkinit) {
+      gtk_init(nullptr, nullptr);
+      setlocale(LC_NUMERIC, "C");
+    }
+    gtkinit = true;
     RGBValues result = { 0.0, 0.0, 0.0 };
     GdkRGBA rgbColor = { 0.0, 0.0, 0.0, 1.0 };
-    if (!ngs::fs::environment_get_variable("XDG_CURRENT_DESKTOP").compare("ubuntu:GNOME"))
-    gdk_rgba_parse(&rgbColor, "#e95420"); else gdk_rgba_parse(&rgbColor, "#3584e4");
+    GtkStyleContext *ctx = gtk_style_context_new();
+    GtkWidgetPath *path = gtk_widget_path_new();
+    gtk_widget_path_append_type(path, GTK_TYPE_WINDOW);
+    gtk_style_context_set_path(ctx, path);
+    const char *colorNames[] = {
+      "accent_bg_color",
+      "accent_color",
+      "theme_selected_bg_color"
+    };
+    gboolean exists = FALSE;
+    for (size_t i = 0; i < G_N_ELEMENTS(colorNames); i++) {
+      if (gtk_style_context_lookup_color(ctx, colorNames[i], &rgbColor)) {
+        exists = TRUE;
+        break;
+      }
+    }
+    gtk_widget_path_unref(path);
+    g_object_unref(ctx);
+    if (!exists) {
+      gdk_rgba_parse(&rgbColor, "#3584e4");
+    }
     result.red = (float)rgbColor.red;
     result.green = (float)rgbColor.green;
     result.blue = (float)rgbColor.blue;
