@@ -18,7 +18,7 @@ else
 	override LDFLAGS += -lshell32 -lole32 -luuid -lntdll
 endif
 ifeq ($(OS), Darwin)
-	SDLMIXERREPOS := $(shell cd SDL_mixer;cd build-scripts;../configure --prefix=/usr/local;make;sudo make install;cd ../..;sudo chmod -R u+x /usr/local)
+	SDLMIXERREPOS := $(shell cd SDL_mixer;cd build-scripts;../configure --disable-music-opus --prefix=/usr/local;make;sudo make install;cd ../..;sudo chmod -R u+x /usr/local)
 	override LDFLAGS += -framework CoreGraphics -framework CoreFoundation -framework AppKit
 	override LDLIBS += -framework CoreGraphics -framework CoreFoundation -framework AppKit
 	override CXXFLAGS += -I/usr/local/include -I/usr/local/include/SDL2 -I/opt/local/include -I/opt/homebrew/include -I/usr/local/include -I/opt/local/include/SDL2 -ObjC++
