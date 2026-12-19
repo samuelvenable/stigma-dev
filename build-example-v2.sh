@@ -1,4 +1,5 @@
 #!/bin/sh
+# Builds 'Dear ImGui File Dialogs' example project...
 cd "${0%/*}";
 if [ `uname` = "Darwin" ]; then
   env PATH=$PATH:/opt/homebrew/bin make -C "." Game WORKDIR="./stigma-v2/" CODEGEN="./stigma-v2/" CFLAGS="-I./stigma-v2" CXXFLAGS="-I./stigma-v2" GMODE="Compile" GRAPHICS="OpenGL1" AUDIO="None" COLLISION="None" WIDGETS="SDL" NETWORKING="None" PLATFORM="SDL" TARGET-PLATFORM="MacOSX" CC="clang" CXX="clang++" MAKE="make" COMPILEPATH="MacOSX/MacOSX/Clang" EXTENSIONS=" Universal_System/Extensions/HideErrors" OUTPUTNAME="${0%/*}/build-v2/Dear ImGui File Dialogs"
