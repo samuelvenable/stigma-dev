@@ -1,4 +1,5 @@
 #!/bin/sh
+# Builds 'Key to Success' example game...
 cd "${0%/*}";
 if [ `uname` = "Darwin" ]; then
   env PATH=$PATH:/opt/homebrew/bin make -C "." Game WORKDIR="./stigma/" CODEGEN="./stigma/" CFLAGS="-I./stigma" CXXFLAGS="-I./stigma" GMODE="Compile" GRAPHICS="OpenGL1" AUDIO="SDL" COLLISION="Precise" WIDGETS="None" NETWORKING="None" PLATFORM="SDL" TARGET-PLATFORM="MacOSX" CC="clang" CXX="clang++" MAKE="make" COMPILEPATH="MacOSX/MacOSX/Clang" EXTENSIONS=" Universal_System/Extensions/HideErrors Universal_System/Extensions/Alarms Universal_System/Extensions/Paths" OUTPUTNAME="${0%/*}/build/Key to Success"
