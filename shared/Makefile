@@ -60,9 +60,9 @@ endif
 override CXXFLAGS += -std=c++17 -DPROCESS_GUIWINDOW_IMPL -DUSE_SDL_POLLEVENT -DNULLIFY_STDERR $(shell pkg-config --cflags sdl2) -I.
 override CFLAGS += -std=c++17 -DPROCESS_GUIWINDOW_IMPL -DUSE_SDL_POLLEVENT -DNULLIFY_STDERR $(shell pkg-config --cflags sdl2) -I.
 ifeq ($(UNIX_BASED), true)
+	WEBMREPOS := $(shell cd libwebm;cmake .;make;cd ..)
 	ifeq ($(OS), Darwin)
 	else
-		WEBMREPOS := $(shell cd libwebm;cmake .;make;cd ..)
 		LSVGREPOS := $(shell cd "lunasvg";cmake .;make;cd ..)
 		LSVGREPOS += $(shell chmod u+x ../ENIGMAsystem/SHELL/Widget_Systems/SDL/imgui.sh)
 	endif
