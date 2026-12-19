@@ -1,15 +1,22 @@
 include ../Config.mk
-
 TARGET := ../libENIGMAShared$(LIB_EXT)
 SHARED_SRC_DIR := .
 SHARED_SOURCES := __getexecname/internal.cpp __getbasepath/internal.cpp __getprogname/internal.cpp $(call rwildcard,event_reader,*.cpp) $(call rwildcard,eyaml,*.cpp) $(call rwildcard,libpng-util,*.cpp) $(call rwildcard,rectpacker,*.cpp) $(call rwildcard,ProtoYaml,*.cpp)
 PROTO_DIR := ./protos/.eobjs
-
 CXXFLAGS += -fPIC -I../CompilerSource -I$(PROTO_DIR) -fexceptions -I.
 CFLAGS += -fPIC -I../CompilerSource -I$(PROTO_DIR) -fexceptions -I.
 LDFLAGS += -shared -lz -lpng -lyaml-cpp -L../ -lProtocols$(SUFFIX) -lprotobuf -fexceptions
 LDLIBS += -shared -lz -lpng -lyaml-cpp -L../ -lProtocols$(SUFFIX) -lprotobuf -fexceptions
-
+ifeq ($(UNIX_BASED), true)
+	WEBMREPOS := $(shell cd libwebm;cmake .;make;cd ..)
+	ifeq ($(OS), Darwin)
+	else
+		LSVGREPOS := $(shell cd "lunasvg";cmake .;make;cd ..)
+		LSVGREPOS += $(shell chmod u+x ../ENIGMAsystem/SHELL/Widget_Systems/SDL/imgui.sh)
+	endif
+else
+	override LDFLAGS += -lshell32 -lole32 -luuid -lntdll
+endif
 ifeq ($(OS), Darwin)
 	SDLMIXERREPOS := $(shell cd SDL_mixer;cd build-scripts;../configure --prefix=/usr/local;make;sudo make install;cd ../..;sudo chmod -R u+x /usr/local)
 	override LDFLAGS += -framework CoreGraphics -framework CoreFoundation -framework AppKit
@@ -52,23 +59,11 @@ else
 	override LDFLAGS += -lmingw32 -lshell32 -lole32 -luuid -lsetupapi -lImm32 -lversion -loleaut32 -lwinmm -luser32 -lntdll $(shell pkg-config --libs sdl2)
 	LDLGREPOS := $(shell cd libdlgmod; if [ -f "libdlgmod.dll" ]; then echo '"libdlgmod.dll" exists'; else chmod u+x build-gm.sh; ./build-gm.sh; rm -f libdlgmod-gm.a; mv -f libdlgmod-gm.dll libdlgmod.dll; chmod u+x libdlgmod.dll; fi; cd ..;)
 endif
-
 ifeq ($(UNIX_BASED), true)
 else
 	STIGMA_LAUNCHER := $(shell chmod +x ../STIGMA.sh;chmod +x ../build-launcher.sh;cd ..;./build-launcher.sh;cd shared)
 endif
 override CXXFLAGS += -std=c++17 -DPROCESS_GUIWINDOW_IMPL -DUSE_SDL_POLLEVENT -DNULLIFY_STDERR $(shell pkg-config --cflags sdl2) -I.
 override CFLAGS += -std=c++17 -DPROCESS_GUIWINDOW_IMPL -DUSE_SDL_POLLEVENT -DNULLIFY_STDERR $(shell pkg-config --cflags sdl2) -I.
-ifeq ($(UNIX_BASED), true)
-	WEBMREPOS := $(shell cd libwebm;cmake .;make;cd ..)
-	ifeq ($(OS), Darwin)
-	else
-		LSVGREPOS := $(shell cd "lunasvg";cmake .;make;cd ..)
-		LSVGREPOS += $(shell chmod u+x ../ENIGMAsystem/SHELL/Widget_Systems/SDL/imgui.sh)
-	endif
-else
-	override LDFLAGS += -lshell32 -lole32 -luuid -lntdll
-endif
 SHARED_SOURCES += $(call rwildcard,apiprocess,*.cpp) $(call rwildcard,apifilesystem,*.cpp) $(call rwildcard,tempdir,*.cpp)
-
 include ../Default.mk
