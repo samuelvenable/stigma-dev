@@ -4,7 +4,7 @@ if [ -d "/Library/Java/JavaVirtualMachines/temurin-17.jdk" ]; then
   if [ -f "/opt/local/bin/port" ]; then
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
     env PATH=$PATH:/opt/homebrew/bin brew install gcc curl wget cmake pkg-config pugixml wavpack flac opusfile mpg123 libmodplug libsndfile libogg libvorbis vorbis-tools boost
-    sudo port -N install gmake protobuf-c glfw libsdl2 libsdl2_mixer fluidsynth libwebm libvpx libdumb glm libpng box2D freetype libffi rapidjson libyaml pugixml yaml-cpp grpc glew +x11 libGLU xorg-libX11 xorg-libXrandr xorg-libXinerama
+    sudo port -N install gmake protobuf-c glfw libsdl2 libsdl2_mixer fluidsynth libvpx libdumb glm libpng box2D freetype libffi rapidjson libyaml pugixml yaml-cpp grpc glew +x11 libGLU xorg-libX11 xorg-libXrandr xorg-libXinerama
     sudo port -N deactivate glew +x11
     sudo port -N install glew
     sudo port -N reclaim
