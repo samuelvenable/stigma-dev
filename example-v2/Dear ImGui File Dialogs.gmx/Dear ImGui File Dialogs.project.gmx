@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<assets>
+  <Configs name="configs">
+    <Config>Configs\Default</Config>
+  </Configs>
+  <sprites name="sprites">
+    <sprite>sprites\spr_example</sprite>
+  </sprites>
+  <scripts name="scripts">
+    <script>scripts\DialogSetFontSize.gml</script>
+    <script>scripts\DialogSetWindowSize.gml</script>
+  </scripts>
+  <fonts name="fonts">
+    <font>fonts\fnt_example</font>
+  </fonts>
+  <objects name="objects">
+    <object>objects\obj_example</object>
+  </objects>
+  <rooms name="rooms">
+    <room>rooms\rm_example</room>
+  </rooms>
+  <constants number="0"/>
+  <help>
+    <rtf>help.rtf</rtf>
+  </help>
+</assets>
