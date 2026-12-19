@@ -17,6 +17,10 @@ else
 	override LDFLAGS += -lshell32 -lole32 -luuid -ldwmapi -ladvapi32
 	override LDLIBS += -lshell32 -lole32 -luuid -ldwmapi -ladvapi32
 endif
+IS_CLANG := $(findstring clang,$(shell $(CC) --version 2>/dev/null))
+ifeq ($(IS_CLANG),)
+	override LDFLAGS += -Wl,-allow-multiple-definition
+endif
 override CFLAGS += -I.
 override CXXFLAGS += -I.
 SOURCES += Widget_Systems/SDL/dialogs.cpp
