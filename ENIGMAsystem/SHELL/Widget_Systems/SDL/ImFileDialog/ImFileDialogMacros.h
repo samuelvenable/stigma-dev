@@ -105,3 +105,12 @@
 #ifndef IFD_OPEN
 #define IFD_OPEN SET_LOCALE_ENVIRON("IMGUI_OPEN", "Open")
 #endif
+#ifndef IFD_HUE_DEGREES
+#define IFD_HUE_DEGREES SET_LOCALE_ENVIRON("IMGUI_HUE_DEGREES", "Hue: %.0f degrees")
+#endif
+#ifndef IFD_BRIGHTNESS
+#define IFD_BRIGHTNESS SET_LOCALE_ENVIRON("IMGUI_BRIGHTNESS", "Brightness: %.2f")
+#endif
+#ifndef IFD_SATURATION
+#define IFD_SATURATION SET_LOCALE_ENVIRON("IMGUI_SATURATION", "Saturation: %.2f")
+#endif
