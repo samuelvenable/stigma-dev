@@ -43,6 +43,8 @@ std::string get_save_filename(std::string filter, std::string fname);
 std::string get_save_filename_ext(std::string filter, std::string fname, std::string title, std::string dir);
 std::string get_directory(std::string dname);
 std::string get_directory_alt(std::string capt, std::string root);
+double get_color(double defcol);
+double get_color_ext(double defcol, std::string title);
 double system_get_background_color();
 double system_get_foreground_color();
 double system_get_accent_color();
