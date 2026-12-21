@@ -453,7 +453,8 @@ namespace {
     twoButtons,
     threeButtons,
     stringInputBox,
-    numberInputBox
+    numberInputBox,
+    colorPicker
   };
 
   string expand_without_trailing_slash(string dname) {
@@ -575,12 +576,15 @@ namespace {
   SDL_Surface *surf = nullptr;
   ImFontAtlas *shared_font_atlas = nullptr;
 
-  string file_dialog_helper(string filter, string fname, string dir, string title, int type, string message = "", string def = "") {
+  string file_dialog_helper(string filter, string fname, string dir, string title, int type, string message = "", string def = "", int defcol = 255) {
     if (ngs::fs::environment_get_variable("IMGUI_DIALOG_NOBORDER").empty()) {
       ngs::fs::environment_set_variable("IMGUI_DIALOG_NOBORDER", std::to_string(0));
     }
     if (ngs::fs::environment_get_variable("IMGUI_DIALOG_FULLSCREEN").empty()) {
       ngs::fs::environment_set_variable("IMGUI_DIALOG_FULLSCREEN", std::to_string(0));
+    }
+    if (ngs::fs::environment_get_variable("IMGUI_DIALOG_COLORWHEEL").empty()) {
+      ngs::fs::environment_set_variable("IMGUI_DIALOG_COLORWHEEL", std::to_string(0));
     }
     if (ngs::fs::environment_get_variable("IMGUI_DIALOG_CANCELABLE").empty()) {
       ngs::fs::environment_set_variable("IMGUI_DIALOG_CANCELABLE", std::to_string(0));
@@ -596,6 +600,11 @@ namespace {
     }
     if (ngs::fs::environment_get_variable("IMGUI_DIALOG_FULLSCREEN") != std::to_string(0)) {
       ngs::fs::environment_set_variable("IMGUI_DIALOG_FULLSCREEN", std::to_string(1));
+    }
+    ImGuiColorEditFlags wheel_flag = 0;
+    if (ngs::fs::environment_get_variable("IMGUI_DIALOG_COLORWHEEL") != std::to_string(0)) {
+      ngs::fs::environment_set_variable("IMGUI_DIALOG_COLORWHEEL", std::to_string(1));
+      wheel_flag = ImGuiColorEditFlags_PickerHueWheel;
     }
     #if defined(_WIN32)
     if (ngs::fs::environment_get_variable("IMGUI_DIALOG_PARENT").empty() ||
@@ -775,6 +784,13 @@ namespace {
     Display *display = nullptr;
     Window xWnd = 0;
     #endif
+    uint32_t b = (defcol & 0x00FF0000) >> 16;
+    uint32_t g = (defcol & 0x0000FF00);
+    uint32_t r = (defcol & 0x000000FF) << 16;
+    defcol = r | g | b;
+    float picked_color[3] = { ((defcol >> 16) & 0xFF) / 255.0f, ((defcol >> 8) & 0xFF) / 255.0f, (defcol & 0xFF) / 255.0f};
+    float hsv[3] = { 0.0f, 0.0f, 1.0f };
+    ImGui::ColorConvertRGBtoHSV(picked_color[0], picked_color[1], picked_color[2], hsv[0], hsv[1], hsv[2]);
     while (true) {
       while (SDL_PollEvent(&e)) {
         ImGui_ImplSDL2_ProcessEvent(&e);
@@ -893,6 +909,93 @@ namespace {
         }
         ImGui::PopID();
         if (selected) goto finish;
+      } else if (type == colorPicker) {
+        if (dialog) {
+          SDL_SetWindowSize(window, 300, 500);
+          SDL_SetWindowPosition(window, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
+          SDL_SetWindowTitle(window, (title.empty()) ? "Color Picker" : title.c_str());
+        }
+        const ImGuiViewport* viewport = ImGui::GetMainViewport();
+        ImGui::SetNextWindowPos(viewport->WorkPos);
+        ImGui::SetNextWindowSize(viewport->WorkSize);
+        ImGuiWindowFlags host_flags = ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoBringToFrontOnFocus | ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse;
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, 0.0f);
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.0f);
+        ImGui::Begin("ColorPicker", nullptr, host_flags);
+        const ImGuiStyle &style = ImGui::GetStyle();
+        float avail_w = ImGui::GetContentRegionAvail().x;
+        float avail_h = ImGui::GetContentRegionAvail().y;
+        float button_row_h = ImGui::GetFrameHeight() + style.ItemSpacing.y * 2.0f;
+        float controls_below_wheel_h = ImGui::GetFrameHeightWithSpacing() * 4.2f;
+        float max_wheel_h = avail_h - button_row_h - controls_below_wheel_h;
+        float wheel_size  = std::max(100.0f, std::min(avail_w, max_wheel_h));
+        float total_content_h = wheel_size + controls_below_wheel_h;
+        float workspace_h = avail_h - button_row_h;
+        if (workspace_h > total_content_h) {
+          ImGui::SetCursorPosY(ImGui::GetCursorPosY() + (workspace_h - total_content_h) * 0.5f);
+        }
+        if (avail_w > wheel_size) {
+          ImGui::SetCursorPosX(ImGui::GetCursorPosX() + (avail_w - wheel_size) * 0.5f);
+        }
+        ImGui::SetNextItemWidth(wheel_size);
+        if (ImGui::ColorPicker3("##WheelOnly", picked_color, ImGuiColorEditFlags_NoAlpha | ImGuiColorEditFlags_NoSidePreview | ImGuiColorEditFlags_DisplayRGB | wheel_flag)) {
+          float new_h, new_s, new_v;
+          ImGui::ColorConvertRGBtoHSV(picked_color[0], picked_color[1], picked_color[2], new_h, new_s, new_v);
+          if (new_v > 0.0f) {
+            if (new_s > 0.0f) {
+              hsv[0] = new_h;
+            }
+            hsv[1] = new_s;
+          }
+          hsv[2] = new_v;
+        }
+        float hue_deg = hsv[0] * 360.0f;
+        if (avail_w > wheel_size) {
+          ImGui::SetCursorPosX(ImGui::GetCursorPosX() + (avail_w - wheel_size) * 0.5f);
+        }
+        ImGui::SetNextItemWidth(wheel_size);
+        if (ImGui::SliderFloat("##Hue", &hue_deg, 0.0f, 360.0f, IFD_HUE_DEGREES)) {
+          hsv[0] = hue_deg / 360.0f;
+          ImGui::ColorConvertHSVtoRGB(hsv[0], hsv[1], hsv[2], picked_color[0], picked_color[1], picked_color[2]);
+        }
+        if (avail_w > wheel_size) {
+          ImGui::SetCursorPosX(ImGui::GetCursorPosX() + (avail_w - wheel_size) * 0.5f);
+        }
+        ImGui::SetNextItemWidth(wheel_size);
+        if (ImGui::SliderFloat("##Brightness", &hsv[2], 0.0f, 1.0f, IFD_BRIGHTNESS)) {
+          ImGui::ColorConvertHSVtoRGB(hsv[0], hsv[1], hsv[2], picked_color[0], picked_color[1], picked_color[2]);
+        }
+        if (avail_w > wheel_size) {
+          ImGui::SetCursorPosX(ImGui::GetCursorPosX() + (avail_w - wheel_size) * 0.5f);
+        }
+        ImGui::SetNextItemWidth(wheel_size);
+        if (ImGui::SliderFloat("##Saturation", &hsv[1], 0.0f, 1.0f, IFD_SATURATION)) {
+          ImGui::ColorConvertHSVtoRGB(hsv[0], hsv[1], hsv[2], picked_color[0], picked_color[1], picked_color[2]);
+        }
+        button_row_h = ImGui::GetFrameHeight() + style.ItemSpacing.y * 2.0f;
+        float remaining_y = ImGui::GetContentRegionAvail().y;
+        if (remaining_y > button_row_h) {
+          ImGui::SetCursorPosY(ImGui::GetCursorPosY() + (remaining_y - button_row_h));
+        }
+        ImGui::Separator();
+        if (avail_w > wheel_size) {
+          ImGui::SetCursorPosX(ImGui::GetCursorPosX() + (avail_w - wheel_size) * 0.5f);
+        }
+        float single_button_w = (wheel_size - style.ItemSpacing.x) * 0.5f;
+        if (ImGui::Button(IFD_OK, ImVec2(single_button_w, 0))) {
+          int r = (int)(picked_color[0] * 255.0f + 0.5f);
+          int g = (int)(picked_color[1] * 255.0f + 0.5f);
+          int b = (int)(picked_color[2] * 255.0f + 0.5f);
+          result = std::to_string((b << 16) | (g << 8) | r);
+          goto finish;
+        }
+        ImGui::SameLine();
+        if (ImGui::Button(IFD_CANCEL, ImVec2(single_button_w, 0))) {
+          result = "-1";
+          goto finish;
+        }
+        ImGui::End();
+        ImGui::PopStyleVar(2);
       }
       if (ifd::FileDialog::Instance().IsDone("GetOpenFileName")) {
         if (ifd::FileDialog::Instance().HasResult()) {
@@ -1137,6 +1240,14 @@ namespace ngs::im {
     return result;
   }
 
+  double get_color(double defcol) {
+    return (int)strtol(file_dialog_helper("", "", "", "Color Picker", colorPicker, "", "", (int)defcol).c_str(), nullptr, 10);
+  }
+
+  double get_color_ext(double defcol, string title) {
+    return (int)strtol(file_dialog_helper("", "", "", title, colorPicker, "", "", (int)defcol).c_str(), nullptr, 10);
+  }
+
   double system_get_background_color() {
     RGBValues rgbColor = GetWindowColor();
     return NormalizedRGBTo24BitRGB(rgbColor.red, rgbColor.green, rgbColor.blue);
@@ -1232,6 +1343,14 @@ char *get_string(char *message, char *defstr) {
 
 double get_number(char *message, double defnum) {
   return ngs::im::get_number(message, defnum);
+}
+
+double get_color(double defcol) {
+  return ngs::im::get_color(defcol);
+}
+
+double get_color_ext(double defcol, char *title) {
+  return ngs::im::get_color_ext(defcol, title);
 }
 
 double system_get_background_color() {
