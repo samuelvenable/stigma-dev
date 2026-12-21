@@ -43,11 +43,11 @@ std::string get_save_filename(std::string filter, std::string fname);
 std::string get_save_filename_ext(std::string filter, std::string fname, std::string title, std::string dir);
 std::string get_directory(std::string dname);
 std::string get_directory_alt(std::string capt, std::string root);
-double get_color(double defcol);
-double get_color_ext(double defcol, std::string title);
-double system_get_background_color();
-double system_get_foreground_color();
-double system_get_accent_color();
+int get_color(int defcol);
+int get_color_ext(int defcol, std::string title);
+int system_get_background_color();
+int system_get_foreground_color();
+int system_get_accent_color();
 inline bool action_if_question(std::string message) {
   return show_question(message);
 }
