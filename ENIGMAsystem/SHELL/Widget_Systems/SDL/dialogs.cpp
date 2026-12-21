@@ -290,6 +290,28 @@ string get_directory_alt(string capt, string root) {
   return result;
 }
 
+double get_color(double defcol) {
+  enigma_user::environment_set_variable("IMGUI_DIALOG_PARENT", std::to_string((std::uint64_t)(void *)enigma_user::window_handle()));
+  double result = ::get_color(defcol);
+  SDL_GL_MakeCurrent(enigma::windowHandle, enigma::sdl_gl_context);
+  glClearColor(0, 0, 0, 1);
+  glClear(GL_COLOR_BUFFER_BIT);
+  SDL_GL_SwapWindow(enigma::windowHandle);
+  SDL_RaiseWindow(enigma::windowHandle);
+  return result;
+}
+
+double get_color_ext(double defcol, std::string title) {
+  enigma_user::environment_set_variable("IMGUI_DIALOG_PARENT", std::to_string((std::uint64_t)(void *)enigma_user::window_handle()));
+  double result = ::get_color_ext(defcol, (char *)title.c_str());
+  SDL_GL_MakeCurrent(enigma::windowHandle, enigma::sdl_gl_context);
+  glClearColor(0, 0, 0, 1);
+  glClear(GL_COLOR_BUFFER_BIT);
+  SDL_GL_SwapWindow(enigma::windowHandle);
+  SDL_RaiseWindow(enigma::windowHandle);
+  return result;
+}
+
 double system_get_background_color() {
   return ::system_get_background_color();
 }
