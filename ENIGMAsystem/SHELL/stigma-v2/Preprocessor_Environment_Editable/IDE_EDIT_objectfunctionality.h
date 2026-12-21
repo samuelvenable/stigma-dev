@@ -153,9 +153,17 @@ evariant enigma::OBJ_obj_example::myevent_alarm_0()
       show_message(nDialogResult);
       
     }
-    nDialogId += 1;
     if((nDialogId == 11))
+    {
+      show_message(nDialogResult);
+      
+    }
+    nDialogId += 1;
+    if((nDialogId == 12))
+    {
       nDialogId = 0;
+      
+    }
     
   }
   ;
@@ -245,6 +253,12 @@ evariant enigma::OBJ_obj_example::myevent_globalmousepressed_Left()
     if((nDialogId == 10))
     {
       nDialogResult = get_integer("Enter a number in the password box below:", 404);
+      alarm[int(0)]= 10;
+      
+    }
+    if((nDialogId == 11))
+    {
+      nDialogResult = get_color_ext(255, "Color Picker");
       alarm[int(0)]= 10;
       
     }

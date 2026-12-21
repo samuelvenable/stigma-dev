@@ -14,8 +14,127 @@ LDLIBS=""
 ################################################
 
 [g++] SHELLmain.cpp
+[g++] libEGMstd.cpp
+[g++] xprocess.cpp
+[01m[Kxprocess.cpp:[m[K In function '[01m[Kvoid xprocess::window_id_from_proc_id(long unsigned int, char***, int*)[m[K':
+[01m[Kxprocess.cpp:443:17:[m[K [01;35m[Kwarning: [m[Ksuggest parentheses around assignment used as truth value [[01;35m[K-Wparentheses[m[K]
+  443 |     while ([01;35m[KhWnd = GetWindow(hWnd, GW_HWNDNEXT)[m[K) {
+      |            [01;35m[K~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
 [g++] Platforms/General/PFmain.cpp
+[g++] Platforms/General/PFthreads.cpp
+[g++] Platforms/General/PFwindow.cpp
+[g++] Platforms/SDL/Win32/Window.cpp
+[g++] Platforms/SDL/Clipboard.cpp
+[g++] Platforms/SDL/Event.cpp
+[01m[KPlatforms/SDL/Event.cpp:[m[K In member function '[01m[Kvoid enigma::SDL_Event_Handler::joyDeviceAdded(const SDL_Event*)[m[K':
+[01m[KPlatforms/SDL/Event.cpp:231:28:[m[K [01;35m[Kwarning: [m[Kcomparison of integer expressions of different signedness: '[01m[Kconst Sint32[m[K' {aka '[01m[Kconst int[m[K'} and '[01m[Kstd::vector<enigma::Gamepad>::size_type[m[K' {aka '[01m[Klong long unsigned int[m[K'} [[01;35m[K-Wsign-compare[m[K]
+  231 |   if ([01;35m[Kevent->cdevice.which >= gamepads.size()[m[K) return;
+      |       [01;35m[K~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~[m[K
+[g++] Platforms/SDL/Gamepad.cpp
+[g++] Platforms/SDL/Icon.cpp
+[g++] Platforms/SDL/Main.cpp
+[g++] Platforms/SDL/Threads.cpp
+[g++] Platforms/SDL/Window.cpp
+[g++] Platforms/General/POSIX/Utility.cpp
+[g++] Graphics_Systems/OpenGL1/d3d.cpp
+[g++] Graphics_Systems/OpenGL1/shader.cpp
+[g++] Graphics_Systems/OpenGL1/shared.cpp
+[g++] Graphics_Systems/OpenGL1/std.cpp
+[g++] Graphics_Systems/OpenGL1/stdraw.cpp
+[g++] Graphics_Systems/OpenGL1/vertex.cpp
+[g++] Graphics_Systems/General/GSbackground.cpp
+[g++] Graphics_Systems/General/GSblend.cpp
+[g++] Graphics_Systems/General/GScolors.cpp
+[g++] Graphics_Systems/General/GScurves.cpp
+[g++] Graphics_Systems/General/GSd3d.cpp
+[g++] Graphics_Systems/General/GSfont.cpp
+[g++] Graphics_Systems/General/GSmatrix.cpp
+[g++] Graphics_Systems/General/GSmodel.cpp
+[g++] Graphics_Systems/General/GSprimitives.cpp
+[g++] Graphics_Systems/General/GSscreen.cpp
+[g++] Graphics_Systems/General/GSsprite.cpp
+[g++] Graphics_Systems/General/GSstdraw.cpp
+[g++] Graphics_Systems/General/GSsurface.cpp
+[g++] Graphics_Systems/General/GStextures.cpp
+[g++] Graphics_Systems/General/GStiles.cpp
+[g++] Graphics_Systems/General/GSvertex.cpp
+[g++] Graphics_Systems/General/texture_atlas.cpp
+[g++] Audio_Systems/None/fillin.cpp
+[g++] Collision_Systems/None/placeholderlinks.cpp
+[g++] Widget_Systems/SDL/dialogs.cpp
+[g++] ../../shared/__getexecname/internal.cpp
+[g++] ../../shared/__getbasepath/internal.cpp
+[g++] ../../shared/__getprogname/internal.cpp
+[g++] Universal_System/ENIGMA_GLOBALS.cpp
+[g++] Universal_System/bmpformat.cpp
+[g++] Universal_System/bufferstruct.cpp
+[g++] Universal_System/debugscope.cpp
+[g++] Universal_System/depth_draw.cpp
+[g++] Universal_System/directoryglobals.cpp
+[g++] Universal_System/dynamic_args.cpp
+[g++] Universal_System/estring.cpp
+[g++] Universal_System/fileio.cpp
+[g++] Universal_System/gif_format.cpp
+[g++] Universal_System/globalupdate.cpp
+[g++] Universal_System/highscore_functions.cpp
+[g++] Universal_System/image_formats.cpp
+[01m[KUniversal_System/image_formats.cpp:[m[K In function '[01m[Kstd::vector<enigma::RawImage> enigma::image_decode_bmp(const string&)[m[K':
+[01m[KUniversal_System/image_formats.cpp:376:44:[m[K [01;35m[Kwarning: [m[Kformat '[01m[K%lu[m[K' expects argument of type '[01m[Klong unsigned int[m[K', but argument 3 has type '[01m[Kstd::__cxx11::basic_string<char>::size_type[m[K' {aka '[01m[Klong long unsigned int[m[K'} [[01;35m[K-Wformat=[m[K]
+  376 |     fprintf(stderr, "Junk bitmap of size [01;35m[K%lu[m[K", [32m[Kimage_data.size()[m[K);
+      |                                          [01;35m[K~~^[m[K   [32m[K~~~~~~~~~~~~~~~~~[m[K
+      |                                            [01;35m[K|[m[K                  [32m[K|[m[K
+      |                                            [01;35m[Klong unsigned int[m[K  [32m[Kstd::__cxx11::basic_string<char>::size_type {aka long long unsigned int}[m[K
+      |                                          [32m[K%llu[m[K
+[01m[KUniversal_System/image_formats.cpp:385:44:[m[K [01;35m[Kwarning: [m[Kformat '[01m[K%lu[m[K' expects argument of type '[01m[Klong unsigned int[m[K', but argument 3 has type '[01m[Kstd::__cxx11::basic_string<char>::size_type[m[K' {aka '[01m[Klong long unsigned int[m[K'} [[01;35m[K-Wformat=[m[K]
+  385 |     fprintf(stderr, "Junk bitmap of size [01;35m[K%lu[m[K", [32m[Kimage_data.size()[m[K);
+      |                                          [01;35m[K~~^[m[K   [32m[K~~~~~~~~~~~~~~~~~[m[K
+      |                                            [01;35m[K|[m[K                  [32m[K|[m[K
+      |                                            [01;35m[Klong unsigned int[m[K  [32m[Kstd::__cxx11::basic_string<char>::size_type {aka long long unsigned int}[m[K
+      |                                          [32m[K%llu[m[K
+[g++] Universal_System/joystick.cpp
+[g++] Universal_System/lives.cpp
+[g++] Universal_System/mathnc.cpp
+[g++] Universal_System/move_functions.cpp
+[g++] Universal_System/random.cpp
+[g++] Universal_System/rectpack.cpp
+[g++] Universal_System/reflexive_types.cpp
+[g++] Universal_System/rgbtorgba.cpp
+[g++] Universal_System/roomsystem.cpp
+[g++] Universal_System/shaderstruct.cpp
+[g++] Universal_System/terminal_io.cpp
+[g++] Universal_System/var_array.cpp
+[g++] Universal_System/widenarrow.cpp
+[g++] Universal_System/zlib.cpp
+[g++] Universal_System/Object_Tiers/collisions_object.cpp
+[g++] Universal_System/Object_Tiers/graphics_object.cpp
+[g++] Universal_System/Object_Tiers/object.cpp
+[g++] Universal_System/Object_Tiers/planar_object.cpp
+[g++] Universal_System/Object_Tiers/timelines_object.cpp
+[g++] Universal_System/Object_Tiers/transform_object.cpp
+[g++] Universal_System/Instances/callbacks_events.cpp
+[g++] Universal_System/Instances/instance.cpp
+[g++] Universal_System/Instances/instance_planar.cpp
+[g++] Universal_System/Instances/instance_system.cpp
 [g++] Universal_System/Resources/asset_index.cpp
+[g++] Universal_System/Resources/backgroundinit.cpp
+[g++] Universal_System/Resources/backgrounds.cpp
+[g++] Universal_System/Resources/backgrounds_internal.cpp
+[g++] Universal_System/Resources/fontinit.cpp
+[g++] Universal_System/Resources/fontstruct.cpp
+[g++] Universal_System/Resources/loading.cpp
+[g++] Universal_System/Resources/resource_data.cpp
+[g++] Universal_System/Resources/soundinit.cpp
+[g++] Universal_System/Resources/spriteinit.cpp
+[g++] Universal_System/Resources/sprites.cpp
+[g++] Universal_System/Resources/sprites_internal.cpp
+[g++] Bridges/OpenGL/GLload.cpp
+[g++] Bridges/SDL-OpenGL/graphics_bridge.cpp
+[g++] ../../shared/apiprocess/process.cpp
+[01m[K../../shared/apiprocess/process.cpp:600:8:[m[K [01;35m[Kwarning: [m[K'[01m[Kbool {anonymous}::proc_id_and_parent_proc_id_compare_creation_time(apiprocess::proc_id_t, apiprocess::proc_id_t)[m[K' defined but not used [[01;35m[K-Wunused-function[m[K]
+  600 |   bool [01;35m[Kproc_id_and_parent_proc_id_compare_creation_time[m[K(apiprocess::proc_id_t proc_id, apiprocess::proc_id_t parent_proc_id) {
+      |        [01;35m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[g++] ../../shared/apifilesystem/filesystem.cpp
+[g++] ../../shared/tempdir/tempdir.cpp
 echo // GENERATED RESOURCE FILE FRONTEND > C:/Users/Windows/AppData/Local/ENIGMA/.eobjs/Windows/Windows/Mingw_GCC_G++/Compile/resources.rc
 for res in Preprocessor_Environment_Editable/Resources.rc Platforms/SDL/Win32/resources.rc; do echo "#include \"$res\"" >> C:/Users/Windows/AppData/Local/ENIGMA/.eobjs/Windows/Windows/Mingw_GCC_G++/Compile/resources.rc; done
 Linking C:/Users/Windows/Desktop/Dear ImGui File Dialogs.exe
