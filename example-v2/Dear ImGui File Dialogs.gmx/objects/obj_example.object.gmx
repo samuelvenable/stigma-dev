@@ -105,11 +105,13 @@ if (nDialogId == 9) { show_message(lpDialogResult); }&#13;
 &#13;
 if (nDialogId == 10) { show_message(nDialogResult); }&#13;
 &#13;
+if (nDialogId == 11) { show_message(nDialogResult); }&#13;
+&#13;
 // Next Dialog&#13;
 nDialogId += 1;&#13;
 &#13;
 // End of Demo&#13;
-if (nDialogId == 11) nDialogId = 0;&#13;</string>
+if (nDialogId == 12) { nDialogId = 0; }</string>
           </argument>
         </arguments>
       </action>
@@ -176,7 +178,10 @@ if (nDialogId == 9) environment_set_variable("IMGUI_DIALOG_PASSWORD", string(tru
 if (nDialogId == 9) { lpDialogResult = get_string("Enter a string in the password box below:", "ENTER TEXT HERE"); alarm[0] = 10; }&#13;
 &#13;
 // Enter a Number in the TextBox and Echo the Result&#13;
-if (nDialogId == 10) { nDialogResult = get_integer("Enter a number in the password box below:", 404); alarm[0] = 10; }</string>
+if (nDialogId == 10) { nDialogResult = get_integer("Enter a number in the password box below:", 404); alarm[0] = 10; }&#13;
+&#13;
+// Choose a Color from the Color Picker and Echo the Result&#13;
+if (nDialogId == 11) { nDialogResult = get_color_ext(255, "Color Picker"); alarm[0] = 10; }</string>
           </argument>
         </arguments>
       </action>
