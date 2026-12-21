@@ -290,9 +290,9 @@ string get_directory_alt(string capt, string root) {
   return result;
 }
 
-double get_color(double defcol) {
+int get_color(int defcol) {
   enigma_user::environment_set_variable("IMGUI_DIALOG_PARENT", std::to_string((std::uint64_t)(void *)enigma_user::window_handle()));
-  double result = ::get_color(defcol);
+  int result = (int)::get_color(defcol);
   SDL_GL_MakeCurrent(enigma::windowHandle, enigma::sdl_gl_context);
   glClearColor(0, 0, 0, 1);
   glClear(GL_COLOR_BUFFER_BIT);
@@ -301,9 +301,9 @@ double get_color(double defcol) {
   return result;
 }
 
-double get_color_ext(double defcol, std::string title) {
+int get_color_ext(int defcol, std::string title) {
   enigma_user::environment_set_variable("IMGUI_DIALOG_PARENT", std::to_string((std::uint64_t)(void *)enigma_user::window_handle()));
-  double result = ::get_color_ext(defcol, (char *)title.c_str());
+  int result = (int)::get_color_ext(defcol, (char *)title.c_str());
   SDL_GL_MakeCurrent(enigma::windowHandle, enigma::sdl_gl_context);
   glClearColor(0, 0, 0, 1);
   glClear(GL_COLOR_BUFFER_BIT);
@@ -312,16 +312,16 @@ double get_color_ext(double defcol, std::string title) {
   return result;
 }
 
-double system_get_background_color() {
-  return ::system_get_background_color();
+int system_get_background_color() {
+  return (int)::system_get_background_color();
 }
 
-double system_get_foreground_color() {
-  return ::system_get_foreground_color();
+int system_get_foreground_color() {
+  return (int)::system_get_foreground_color();
 }
 
-double system_get_accent_color() {
-  return ::system_get_accent_color();
+int system_get_accent_color() {
+  return (int)::system_get_accent_color();
 }
 
 } // namespace enigma_user
