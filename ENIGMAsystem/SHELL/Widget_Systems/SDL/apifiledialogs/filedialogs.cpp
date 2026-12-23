@@ -915,7 +915,7 @@ namespace {
           SDL_SetWindowPosition(window, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
           SDL_SetWindowTitle(window, (title.empty()) ? "Color Picker" : title.c_str());
         }
-        const ImGuiViewport* viewport = ImGui::GetMainViewport();
+        const ImGuiViewport *viewport = ImGui::GetMainViewport();
         ImGui::SetNextWindowPos(viewport->WorkPos);
         ImGui::SetNextWindowSize(viewport->WorkSize);
         ImGuiWindowFlags host_flags = ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoBringToFrontOnFocus | ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse;
@@ -926,19 +926,19 @@ namespace {
         float avail_w = ImGui::GetContentRegionAvail().x;
         float avail_h = ImGui::GetContentRegionAvail().y;
         float button_row_h = ImGui::GetFrameHeight() + style.ItemSpacing.y * 2.0f;
-        float controls_below_wheel_h = ImGui::GetFrameHeightWithSpacing() * 4.2f;
-        float max_wheel_h = avail_h - button_row_h - controls_below_wheel_h;
-        float wheel_size  = std::max(100.0f, std::min(avail_w, max_wheel_h));
-        float total_content_h = wheel_size + controls_below_wheel_h;
+        float controls_below_picker_h = ImGui::GetFrameHeightWithSpacing() * 4.2f;
+        float max_picker_h = avail_h - button_row_h - controls_below_picker_h;
+        float picker_size  = std::max(100.0f, std::min(avail_w, max_picker_h));
+        float total_content_h = picker_size + controls_below_picker_h;
         float workspace_h = avail_h - button_row_h;
         if (workspace_h > total_content_h) {
           ImGui::SetCursorPosY(ImGui::GetCursorPosY() + (workspace_h - total_content_h) * 0.5f);
         }
-        if (avail_w > wheel_size) {
-          ImGui::SetCursorPosX(ImGui::GetCursorPosX() + (avail_w - wheel_size) * 0.5f);
+        if (avail_w > picker_size) {
+          ImGui::SetCursorPosX(ImGui::GetCursorPosX() + (avail_w - picker_size) * 0.5f);
         }
-        ImGui::SetNextItemWidth(wheel_size);
-        if (ImGui::ColorPicker3("##WheelOnly", picked_color, ImGuiColorEditFlags_NoAlpha | ImGuiColorEditFlags_NoSidePreview | ImGuiColorEditFlags_DisplayRGB | wheel_flag)) {
+        ImGui::SetNextItemWidth(picker_size);
+        if (ImGui::ColorPicker3("##PickerOnly", picked_color, ImGuiColorEditFlags_NoAlpha | ImGuiColorEditFlags_NoSidePreview | ImGuiColorEditFlags_DisplayRGB | wheel_flag)) {
           float new_h, new_s, new_v;
           ImGui::ColorConvertRGBtoHSV(picked_color[0], picked_color[1], picked_color[2], new_h, new_s, new_v);
           if (new_v > 0.0f) {
@@ -949,27 +949,25 @@ namespace {
           }
           hsv[2] = new_v;
         }
-        float hue_deg = hsv[0] * 360.0f;
-        if (avail_w > wheel_size) {
-          ImGui::SetCursorPosX(ImGui::GetCursorPosX() + (avail_w - wheel_size) * 0.5f);
+        if (avail_w > picker_size) {
+          ImGui::SetCursorPosX(ImGui::GetCursorPosX() + (avail_w - picker_size) * 0.5f);
         }
-        ImGui::SetNextItemWidth(wheel_size);
-        if (ImGui::SliderFloat("##Hue", &hue_deg, 0.0f, 360.0f, IFD_HUE_DEGREES)) {
-          hsv[0] = hue_deg / 360.0f;
+        ImGui::SetNextItemWidth(picker_size);
+        if (ImGui::SliderFloat("##Hue", &hsv[0], 0.0f, 1.0f, IFD_HUE)) {
           ImGui::ColorConvertHSVtoRGB(hsv[0], hsv[1], hsv[2], picked_color[0], picked_color[1], picked_color[2]);
         }
-        if (avail_w > wheel_size) {
-          ImGui::SetCursorPosX(ImGui::GetCursorPosX() + (avail_w - wheel_size) * 0.5f);
+        if (avail_w > picker_size) {
+          ImGui::SetCursorPosX(ImGui::GetCursorPosX() + (avail_w - picker_size) * 0.5f);
         }
-        ImGui::SetNextItemWidth(wheel_size);
-        if (ImGui::SliderFloat("##Brightness", &hsv[2], 0.0f, 1.0f, IFD_BRIGHTNESS)) {
-          ImGui::ColorConvertHSVtoRGB(hsv[0], hsv[1], hsv[2], picked_color[0], picked_color[1], picked_color[2]);
-        }
-        if (avail_w > wheel_size) {
-          ImGui::SetCursorPosX(ImGui::GetCursorPosX() + (avail_w - wheel_size) * 0.5f);
-        }
-        ImGui::SetNextItemWidth(wheel_size);
+        ImGui::SetNextItemWidth(picker_size);
         if (ImGui::SliderFloat("##Saturation", &hsv[1], 0.0f, 1.0f, IFD_SATURATION)) {
+          ImGui::ColorConvertHSVtoRGB(hsv[0], hsv[1], hsv[2], picked_color[0], picked_color[1], picked_color[2]);
+        }
+        if (avail_w > picker_size) {
+          ImGui::SetCursorPosX(ImGui::GetCursorPosX() + (avail_w - picker_size) * 0.5f);
+        }
+        ImGui::SetNextItemWidth(picker_size);
+        if (ImGui::SliderFloat("##Value", &hsv[2], 0.0f, 1.0f, IFD_VALUE)) {
           ImGui::ColorConvertHSVtoRGB(hsv[0], hsv[1], hsv[2], picked_color[0], picked_color[1], picked_color[2]);
         }
         button_row_h = ImGui::GetFrameHeight() + style.ItemSpacing.y * 2.0f;
@@ -978,10 +976,10 @@ namespace {
           ImGui::SetCursorPosY(ImGui::GetCursorPosY() + (remaining_y - button_row_h));
         }
         ImGui::Separator();
-        if (avail_w > wheel_size) {
-          ImGui::SetCursorPosX(ImGui::GetCursorPosX() + (avail_w - wheel_size) * 0.5f);
+        if (avail_w > picker_size) {
+          ImGui::SetCursorPosX(ImGui::GetCursorPosX() + (avail_w - picker_size) * 0.5f);
         }
-        float single_button_w = (wheel_size - style.ItemSpacing.x) * 0.5f;
+        float single_button_w = (picker_size - style.ItemSpacing.x) * 0.5f;
         if (ImGui::Button(IFD_OK, ImVec2(single_button_w, 0))) {
           int r = (int)(picked_color[0] * 255.0f + 0.5f);
           int g = (int)(picked_color[1] * 255.0f + 0.5f);
