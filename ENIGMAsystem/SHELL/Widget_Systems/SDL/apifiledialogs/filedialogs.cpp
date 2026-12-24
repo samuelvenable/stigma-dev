@@ -949,11 +949,13 @@ namespace {
           }
           hsv[2] = new_v;
         }
-        if (avail_w > picker_size) {
-          ImGui::SetCursorPosX(ImGui::GetCursorPosX() + (avail_w - picker_size) * 0.5f);
+        float hue_deg = hsv[0] * 360.0f;
+        if (avail_w > wheel_size) {
+          ImGui::SetCursorPosX(ImGui::GetCursorPosX() + (avail_w - wheel_size) * 0.5f);
         }
-        ImGui::SetNextItemWidth(picker_size);
-        if (ImGui::SliderFloat("##Hue", &hsv[0], 0.0f, 1.0f, IFD_HUE)) {
+        ImGui::SetNextItemWidth(wheel_size);
+        if (ImGui::SliderFloat("##Hue", &hue_deg, 0.0f, 360.0f, IFD_HUE_DEGREES)) {
+          hsv[0] = hue_deg / 360.0f;
           ImGui::ColorConvertHSVtoRGB(hsv[0], hsv[1], hsv[2], picked_color[0], picked_color[1], picked_color[2]);
         }
         if (avail_w > picker_size) {
