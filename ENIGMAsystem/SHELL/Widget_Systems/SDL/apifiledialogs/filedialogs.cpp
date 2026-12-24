@@ -601,10 +601,10 @@ namespace {
     if (ngs::fs::environment_get_variable("IMGUI_DIALOG_FULLSCREEN") != std::to_string(0)) {
       ngs::fs::environment_set_variable("IMGUI_DIALOG_FULLSCREEN", std::to_string(1));
     }
-    ImGuiColorEditFlags wheel_flag = 0;
+    ImGuiColorEditFlags pikcer_flag = 0;
     if (ngs::fs::environment_get_variable("IMGUI_DIALOG_COLORWHEEL") != std::to_string(0)) {
       ngs::fs::environment_set_variable("IMGUI_DIALOG_COLORWHEEL", std::to_string(1));
-      wheel_flag = ImGuiColorEditFlags_PickerHueWheel;
+      pikcer_flag = ImGuiColorEditFlags_PickerHueWheel;
     }
     #if defined(_WIN32)
     if (ngs::fs::environment_get_variable("IMGUI_DIALOG_PARENT").empty() ||
@@ -938,7 +938,7 @@ namespace {
           ImGui::SetCursorPosX(ImGui::GetCursorPosX() + (avail_w - picker_size) * 0.5f);
         }
         ImGui::SetNextItemWidth(picker_size);
-        if (ImGui::ColorPicker3("##PickerOnly", picked_color, ImGuiColorEditFlags_NoAlpha | ImGuiColorEditFlags_NoSidePreview | ImGuiColorEditFlags_DisplayRGB | wheel_flag)) {
+        if (ImGui::ColorPicker3("##PickerOnly", picked_color, ImGuiColorEditFlags_NoAlpha | ImGuiColorEditFlags_NoSidePreview | ImGuiColorEditFlags_DisplayRGB | pikcer_flag)) {
           float new_h, new_s, new_v;
           ImGui::ColorConvertRGBtoHSV(picked_color[0], picked_color[1], picked_color[2], new_h, new_s, new_v);
           if (new_v > 0.0f) {
@@ -950,10 +950,10 @@ namespace {
           hsv[2] = new_v;
         }
         float hue_deg = hsv[0] * 360.0f;
-        if (avail_w > wheel_size) {
-          ImGui::SetCursorPosX(ImGui::GetCursorPosX() + (avail_w - wheel_size) * 0.5f);
+        if (avail_w > pikcer_size) {
+          ImGui::SetCursorPosX(ImGui::GetCursorPosX() + (avail_w - pikcer_size) * 0.5f);
         }
-        ImGui::SetNextItemWidth(wheel_size);
+        ImGui::SetNextItemWidth(pikcer_size);
         if (ImGui::SliderFloat("##Hue", &hue_deg, 0.0f, 360.0f, IFD_HUE_DEGREES)) {
           hsv[0] = hue_deg / 360.0f;
           ImGui::ColorConvertHSVtoRGB(hsv[0], hsv[1], hsv[2], picked_color[0], picked_color[1], picked_color[2]);
